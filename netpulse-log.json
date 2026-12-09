@@ -1,0 +1,614 @@
+{
+  "exportedAt": "2026-12-09T18:21:09+07:00",
+  "state": {
+    "ts": 1796815261969,
+    "up": true,
+    "chain": {
+      "gateway": {
+        "ok": false,
+        "kind": "timeout",
+        "ms": 0,
+        "detail": "шлюз 25.0.0.1 молчит"
+      },
+      "isp": {
+        "ok": true,
+        "kind": "ok",
+        "ms": 63,
+        "detail": "внешний мир отвечает"
+      }
+    },
+    "targets": [
+      {
+        "id": "google",
+        "name": "Google",
+        "host": "google.com",
+        "x": 0.16622922631070824,
+        "y": 0.32492695614476874,
+        "builtin": true,
+        "probe": {
+          "dns": {
+            "ok": true,
+            "kind": "ok",
+            "ms": 0,
+            "detail": "keep-alive"
+          },
+          "tcp": {
+            "ok": true,
+            "kind": "ok",
+            "ms": 0,
+            "detail": "keep-alive"
+          },
+          "tls": {
+            "ok": true,
+            "kind": "ok",
+            "ms": 0,
+            "detail": "keep-alive"
+          },
+          "http": {
+            "ok": true,
+            "kind": "ok",
+            "ms": 247,
+            "detail": "HTTP 200"
+          }
+        },
+        "verdict": {
+          "level": "good",
+          "who": "ok",
+          "text": "Всё летает, вопросов нет."
+        },
+        "history": [
+          792.016473942658,
+          1275.2098843655947,
+          1565.125930619357,
+          1739.075558371614,
+          1296.0144363505349,
+          1402.2670517533209,
+          1307.2891768877525
+        ],
+        "metrics": {
+          "rtt": 111,
+          "kbps": 1307.2891768877525,
+          "loss": 0,
+          "rate": 1,
+          "lat": 0.7224999999999999,
+          "stab": 1,
+          "score": 0.91675,
+          "level": "good",
+          "up": true
+        }
+      },
+      {
+        "id": "youtube",
+        "name": "YouTube",
+        "host": "youtube.com",
+        "x": 0.34120734668525193,
+        "y": 0.08061787667264478,
+        "builtin": true,
+        "probe": {
+          "dns": {
+            "ok": false,
+            "kind": "skip",
+            "ms": 0,
+            "detail": "пропущено"
+          },
+          "tcp": {
+            "ok": false,
+            "kind": "skip",
+            "ms": 0,
+            "detail": "пропущено"
+          },
+          "tls": {
+            "ok": false,
+            "kind": "skip",
+            "ms": 0,
+            "detail": "пропущено"
+          },
+          "http": {
+            "ok": false,
+            "kind": "timeout",
+            "ms": 3099
+          }
+        },
+        "verdict": {
+          "level": "bad",
+          "who": "them",
+          "text": "Домен не резолвится, остальные живы — проблема на их стороне."
+        },
+        "history": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "metrics": {
+          "rtt": 90,
+          "kbps": 0,
+          "loss": 0,
+          "rate": 0,
+          "lat": 0.775,
+          "stab": 1,
+          "score": 0.4325,
+          "level": "warn",
+          "up": true
+        }
+      },
+      {
+        "id": "telegram",
+        "name": "Telegram",
+        "host": "telegram.org",
+        "x": 0.8163617998770586,
+        "y": 0.12467759231041217,
+        "builtin": true,
+        "probe": {
+          "dns": {
+            "ok": false,
+            "kind": "skip",
+            "ms": 0,
+            "detail": "пропущено"
+          },
+          "tcp": {
+            "ok": false,
+            "kind": "skip",
+            "ms": 0,
+            "detail": "пропущено"
+          },
+          "tls": {
+            "ok": false,
+            "kind": "skip",
+            "ms": 0,
+            "detail": "пропущено"
+          },
+          "http": {
+            "ok": false,
+            "kind": "timeout",
+            "ms": 4000
+          }
+        },
+        "verdict": {
+          "level": "bad",
+          "who": "them",
+          "text": "Домен не резолвится, остальные живы — проблема на их стороне."
+        },
+        "history": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "metrics": {
+          "rtt": 0,
+          "kbps": 0,
+          "loss": 1,
+          "rate": 0,
+          "lat": 0,
+          "stab": 0,
+          "score": 0,
+          "level": "bad",
+          "up": false
+        }
+      },
+      {
+        "id": "steam",
+        "name": "Steam",
+        "host": "store.steampowered.com",
+        "x": 0.9715772666822472,
+        "y": 0.22423199987511466,
+        "builtin": true,
+        "probe": {
+          "dns": {
+            "ok": true,
+            "kind": "ok",
+            "ms": 17
+          },
+          "tcp": {
+            "ok": true,
+            "kind": "ok",
+            "ms": 79
+          },
+          "tls": {
+            "ok": true,
+            "kind": "ok",
+            "ms": 175
+          },
+          "http": {
+            "ok": true,
+            "kind": "ok",
+            "ms": 572,
+            "detail": "HTTP 206"
+          }
+        },
+        "verdict": {
+          "level": "good",
+          "who": "ok",
+          "text": "Всё летает, вопросов нет."
+        },
+        "history": [
+          2000,
+          2000,
+          2000,
+          1468.141444612033,
+          1680.8848667672196,
+          1808.5309200603317,
+          1885.118552036199
+        ],
+        "metrics": {
+          "rtt": 79,
+          "kbps": 1885.118552036199,
+          "loss": 0,
+          "rate": 1,
+          "lat": 0.8025,
+          "stab": 1,
+          "score": 0.94075,
+          "level": "good",
+          "up": true
+        }
+      },
+      {
+        "id": "github",
+        "name": "GitHub",
+        "host": "github.com",
+        "x": 0.9004690168046783,
+        "y": 0.8090905723331859,
+        "builtin": true,
+        "probe": {
+          "dns": {
+            "ok": true,
+            "kind": "ok",
+            "ms": 0,
+            "detail": "keep-alive"
+          },
+          "tcp": {
+            "ok": true,
+            "kind": "ok",
+            "ms": 0,
+            "detail": "keep-alive"
+          },
+          "tls": {
+            "ok": true,
+            "kind": "ok",
+            "ms": 0,
+            "detail": "keep-alive"
+          },
+          "http": {
+            "ok": true,
+            "kind": "ok",
+            "ms": 95,
+            "detail": "HTTP 206"
+          }
+        },
+        "verdict": {
+          "level": "good",
+          "who": "ok",
+          "text": "Всё летает, вопросов нет."
+        },
+        "history": [
+          79.23090559934714,
+          847.5385433596083,
+          1308.523126015765,
+          1585.113875609459,
+          987.1452323120583,
+          1392.287139387235,
+          1635.372283632341
+        ],
+        "metrics": {
+          "rtt": 120,
+          "kbps": 1635.372283632341,
+          "loss": 0,
+          "rate": 1,
+          "lat": 0.7,
+          "stab": 1,
+          "score": 0.9099999999999999,
+          "level": "good",
+          "up": true
+        }
+      },
+      {
+        "id": "cloudflare",
+        "name": "Cloudflare",
+        "host": "cloudflare.com",
+        "x": 0.7663054953730905,
+        "y": 0.8833739082768278,
+        "builtin": true,
+        "probe": {
+          "dns": {
+            "ok": true,
+            "kind": "ok",
+            "ms": 0,
+            "detail": "keep-alive"
+          },
+          "tcp": {
+            "ok": true,
+            "kind": "ok",
+            "ms": 0,
+            "detail": "keep-alive"
+          },
+          "tls": {
+            "ok": true,
+            "kind": "ok",
+            "ms": 0,
+            "detail": "keep-alive"
+          },
+          "http": {
+            "ok": true,
+            "kind": "ok",
+            "ms": 292,
+            "detail": "HTTP 200"
+          }
+        },
+        "verdict": {
+          "level": "good",
+          "who": "ok",
+          "text": "Всё летает, вопросов нет."
+        },
+        "history": [
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000
+        ],
+        "metrics": {
+          "rtt": 80,
+          "kbps": 2000,
+          "loss": 0,
+          "rate": 1,
+          "lat": 0.8,
+          "stab": 1,
+          "score": 0.94,
+          "level": "good",
+          "up": true
+        }
+      },
+      {
+        "id": "dota",
+        "name": "Dota 2",
+        "host": "dota2.com",
+        "x": 0.6515723832485678,
+        "y": 0.9229914827166863,
+        "builtin": true,
+        "probe": {
+          "dns": {
+            "ok": true,
+            "kind": "ok",
+            "ms": 0,
+            "detail": "keep-alive"
+          },
+          "tcp": {
+            "ok": true,
+            "kind": "ok",
+            "ms": 0,
+            "detail": "keep-alive"
+          },
+          "tls": {
+            "ok": true,
+            "kind": "ok",
+            "ms": 0,
+            "detail": "keep-alive"
+          },
+          "http": {
+            "ok": true,
+            "kind": "ok",
+            "ms": 1032,
+            "detail": "HTTP 200"
+          }
+        },
+        "verdict": {
+          "level": "good",
+          "who": "ok",
+          "text": "Всё летает, вопросов нет."
+        },
+        "history": [
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000
+        ],
+        "metrics": {
+          "rtt": 16,
+          "kbps": 2000,
+          "loss": 0,
+          "rate": 1,
+          "lat": 0.96,
+          "stab": 1,
+          "score": 0.988,
+          "level": "good",
+          "up": true
+        }
+      },
+      {
+        "id": "roblox",
+        "name": "Roblox",
+        "host": "roblox.com",
+        "x": 0.7054195979921947,
+        "y": 0.05272535126784752,
+        "builtin": false,
+        "probe": {
+          "dns": {
+            "ok": true,
+            "kind": "ok",
+            "ms": 0,
+            "detail": "keep-alive"
+          },
+          "tcp": {
+            "ok": true,
+            "kind": "ok",
+            "ms": 0,
+            "detail": "keep-alive"
+          },
+          "tls": {
+            "ok": true,
+            "kind": "ok",
+            "ms": 0,
+            "detail": "keep-alive"
+          },
+          "http": {
+            "ok": true,
+            "kind": "ok",
+            "ms": 347,
+            "detail": "HTTP 200"
+          }
+        },
+        "verdict": {
+          "level": "good",
+          "who": "ok",
+          "text": "Всё летает, вопросов нет."
+        },
+        "history": [
+          1391.449542560963,
+          1634.8697255365778,
+          1780.9218353219467,
+          1868.553101193168,
+          1607.0331316514125,
+          1764.2198789908475,
+          1858.5319273945086
+        ],
+        "metrics": {
+          "rtt": 95,
+          "kbps": 1858.5319273945086,
+          "loss": 0,
+          "rate": 1,
+          "lat": 0.7625,
+          "stab": 1,
+          "score": 0.92875,
+          "level": "good",
+          "up": true
+        }
+      },
+      {
+        "id": "discord",
+        "name": "Discord",
+        "host": "discord.com",
+        "x": 0.8884406442787897,
+        "y": 0.5540517171223959,
+        "builtin": false,
+        "probe": {
+          "dns": {
+            "ok": false,
+            "kind": "skip",
+            "ms": 0,
+            "detail": "пропущено"
+          },
+          "tcp": {
+            "ok": false,
+            "kind": "skip",
+            "ms": 0,
+            "detail": "пропущено"
+          },
+          "tls": {
+            "ok": false,
+            "kind": "skip",
+            "ms": 0,
+            "detail": "пропущено"
+          },
+          "http": {
+            "ok": false,
+            "kind": "timeout",
+            "ms": 3095
+          }
+        },
+        "verdict": {
+          "level": "bad",
+          "who": "them",
+          "text": "Домен не резолвится, остальные живы — проблема на их стороне."
+        },
+        "history": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "metrics": {
+          "rtt": 60,
+          "kbps": 0,
+          "loss": 0,
+          "rate": 0,
+          "lat": 0.85,
+          "stab": 1,
+          "score": 0.455,
+          "level": "warn",
+          "up": true
+        }
+      },
+      {
+        "id": "t1796811008021097100",
+        "name": "дедлок",
+        "host": "deadlock.com",
+        "x": 0.53684507546246,
+        "y": 0.2102056832149111,
+        "builtin": false,
+        "probe": {
+          "dns": {
+            "ok": true,
+            "kind": "ok",
+            "ms": 0,
+            "detail": "keep-alive"
+          },
+          "tcp": {
+            "ok": true,
+            "kind": "ok",
+            "ms": 0,
+            "detail": "keep-alive"
+          },
+          "tls": {
+            "ok": true,
+            "kind": "ok",
+            "ms": 0,
+            "detail": "keep-alive"
+          },
+          "http": {
+            "ok": true,
+            "kind": "ok",
+            "ms": 804,
+            "detail": "HTTP 206"
+          }
+        },
+        "verdict": {
+          "level": "good",
+          "who": "ok",
+          "text": "Всё летает, вопросов нет."
+        },
+        "history": [
+          877.44140625,
+          877.44140625,
+          877.44140625,
+          877.44140625,
+          877.44140625,
+          877.44140625,
+          877.44140625
+        ],
+        "metrics": {
+          "rtt": 80,
+          "kbps": 877.44140625,
+          "loss": 0,
+          "rate": 1,
+          "lat": 0.8,
+          "stab": 1,
+          "score": 0.94,
+          "level": "good",
+          "up": true
+        }
+      }
+    ],
+    "global": {
+      "level": "warn",
+      "who": "them",
+      "text": "🟡 У тебя всё ок. Лежат 3 сервис(ов)."
+    },
+    "max_kbps": 2000,
+    "max_kbps_at": 1796815201971
+  }
+}

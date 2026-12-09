@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NetPulse</title>
+<link href="./src/style.css" rel="stylesheet">
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div id="app">
+  <header>
+    <h1>NET<span>PULSE</span></h1>
+    <div id="global" class="banner">запуск замеров…</div>
+    <div class="spacer"></div>
+    <button id="tControls" class="btn tog" aria-pressed="false">⚙ Эффекты</button>
+    <button id="tList" class="btn tog" aria-pressed="false">🗂 Список</button>
+    <button id="tInspector" class="btn tog" aria-pressed="false">🧭 Инспектор</button>
+    <button id="zapretBtn" class="btn zapret" title="ЛКМ: старт/стоп zapret · ПКМ: автостарт">🛡 Zapret</button>
+    <div class="winbtns">
+      <button id="wMin" class="winbtn" title="Свернуть">–</button>
+      <button id="wMax" class="winbtn" title="Развернуть">▢</button>
+      <button id="wClose" class="winbtn close" title="Спрятать в трей">✕</button>
+    </div>
+  </header>
+  <div id="quickbar">
+    <label class="ctrl">Свечение <input id="cGlow" type="range" min="0" max="100" value="65"></label>
+    <label class="ctrl">Частицы <input id="cDensity" type="range" min="0" max="100" value="60"></label>
+    <label class="ctrl toggle"><input id="cCustom" type="checkbox"> Своя гамма</label>
+    <input id="gA" type="color" value="#ff4d6d"><input id="gB" type="color" value="#ffb347"><input id="gC" type="color" value="#3ce8a4">
+    <div id="gPreview"></div>
+    <div class="spacer"></div>
+    <span id="live" class="live"></span>
+    <button id="pause" class="btn">⏸</button>
+    <button id="export" class="btn primary">⬇ Лог</button>
+  </div>
+  <div id="controls" hidden>
+    <label class="ctrl">Скорость <input id="cSpeed" type="range" min="20" max="200" value="100"></label>
+    <label class="ctrl toggle"><input id="cLabels" type="checkbox" checked> Подписи</label>
+    <label class="ctrl toggle"><input id="cGrid" type="checkbox"> Сетка</label>
+    <label class="ctrl">Акцент <select id="cAccent"><option value="violet">Небула</option><option value="blue">Плазма</option><option value="green">Аврора</option></select></label>
+    <label class="ctrl">Качество <select id="cQuality"><option value="high">Высокое</option><option value="med">Среднее</option><option value="low">Низкое</option></select></label>
+    <button id="randomize" class="btn">🎲 Раскидать</button>
+    <button id="reset" class="btn">Сброс</button>
+  </div>
+  <div id="stage">
+    <div id="graphwrap">
+      <canvas id="graph"></canvas>
+      <div id="hint">ЛКМ тяни любой узел · ПКМ = гамма · ➔ запрос · ⇠ ответ</div>
+    </div>
+    <aside id="inspector" hidden>
+      <section class="panel">
+        <h2>Добавить приложение</h2>
+        <input id="addName" placeholder="Название"/><input id="addHost" placeholder="Хост"/>
+        <button id="addBtn" class="btn primary wide">＋ Добавить</button>
+      </section>
+      <section class="panel">
+        <h2>Приложение</h2>
+        <div id="detailEmpty" class="empty">Выбери планету или карточку.</div>
+        <div id="detailBody" hidden>
+          <div class="dhead"><div id="dAvatar" class="avatar good"></div><div><b id="dName"></b><div id="dHost" class="host"></div></div></div>
+          <div class="mgrid">
+            <div class="m"><span>Скорость</span><b id="mKbps"></b></div>
+            <div class="m"><span>RTT</span><b id="mRtt"></b></div>
+            <div class="m"><span>Потери</span><b id="mLoss"></b></div>
+            <div class="m"><span>Индекс</span><b id="mScore"></b></div>
+          </div>
+          <div id="dVerdict" class="verdict"></div>
+          <input id="editName" placeholder="Название"/><input id="editHost" placeholder="Хост"/>
+          <div class="row"><button id="saveEdit" class="btn primary">Сохранить</button><button id="delOne" class="btn danger">Удалить</button></div>
+        </div>
+      </section>
+    </aside>
+  </div>
+  <div id="listbar" hidden>
+    <input id="search" placeholder="Поиск…"/>
+    <select id="filter"><option value="all">Все</option><option value="good">Живые</option><option value="warn">Тупят</option><option value="bad">Лежат</option></select>
+    <select id="sort"><option value="name">По имени</option><option value="kbps">По скорости</option><option value="rtt">По RTT</option><option value="score">По индексу</option></select>
+    <label class="ctrl toggle"><input id="selAll" type="checkbox"> Все</label>
+    <button id="bulkDel" class="btn danger">Удалить выбранные</button>
+    <div class="spacer"></div>
+    <select id="viewSelect"></select><input id="viewName" placeholder="Имя вида"/>
+    <button id="saveView" class="btn">💾</button><button id="loadView" class="btn">Загрузить</button><button id="delView" class="btn danger">✕</button>
+  </div>
+  <main id="cards" hidden></main>
+</div>
+<div id="ctx" hidden>
+  <div class="ctx-title" id="ctxTitle"></div>
+  <div class="ctx-presets">
+    <button data-g="nebula">Небула</button><button data-g="plasma">Плазма</button><button data-g="aurora">Аврора</button>
+    <button data-g="sunset">Закат</button><button data-g="acid">Кислота</button><button data-g="mono">Моно</button>
+  </div>
+  <div class="ctx-custom"><input id="ctxA" type="color"><input id="ctxB" type="color"><input id="ctxC" type="color"></div>
+  <div class="ctx-row"><button id="ctxReset" class="btn">Сброс гаммы</button><button id="ctxDel" class="btn danger">Удалить</button></div>
+</div>
+<div id="toast"><span id="toastMsg"></span><button id="toastUndo" class="btn" hidden>Отменить</button></div>
+<script>
+window.addEventListener('error',function(e){var g=document.getElementById('global');if(g){g.textContent='ERR '+e.message+' @'+e.lineno;g.className='banner bad';}});
+window.addEventListener('unhandledrejection',function(e){var g=document.getElementById('global');if(g){g.textContent='REJ '+((e.reason&&e.reason.message)||e.reason);g.className='banner bad';}});
+</script>
+<script src="./src/main.js" type="module"></script>
+</body>
+</html>
