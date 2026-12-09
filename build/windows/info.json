@@ -1,0 +1,13 @@
+{
+  "fixed": { "file_version": "1.0.0" },
+  "info": {
+    "0000": {
+      "ProductVersion": "1.0.0",
+      "CompanyName": "kartof1l",
+      "FileDescription": "NetPulse - сетевой монитор с визуализацией",
+      "LegalCopyright": "2026 kartof1l",
+      "ProductName": "NetPulse",
+      "Comments": "Network monitor with schema visualization, ICMP ping, and zapret integration"
+    }
+  }
+}

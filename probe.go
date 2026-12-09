@@ -10,6 +10,7 @@ import (
 "net/http/httptrace"
 "os/exec"
 "regexp"
+"syscall"
 "runtime"
 "strconv"
 "strings"
@@ -238,7 +239,9 @@ func detectGateway() string {
 var out []byte
 var err error
 if runtime.GOOS == "windows" {
-out, err = exec.Command("route", "print", "-4", "0.0.0.0").Output()
+cmd := exec.Command("route", "print", "-4", "0.0.0.0")
+cmd.SysProcAttr = &syscall.SysProcAttr{HideWindow: true, CreationFlags: 0x08000000}
+out, err = cmd.Output()
 } else {
 out, err = exec.Command("sh", "-c", "ip route show default 2>/dev/null").Output()
 }

@@ -1,25 +1,11 @@
-# Билды и артефакты
-build/
-frontend/dist/
-frontend/node_modules/
-node_modules/
-.wails/
-
-# Исполняемые файлы
+/build/bin/
 *.exe
-!frontend/wailsjs/**/*.exe
-
-# IDE и OS
-.vscode/
-.idea/
-*.swp
-Thumbs.db
-Desktop.ini
-.DS_Store
-
-# Логи
+frontend/node_modules/
+frontend/dist/
+node_modules/
+setup.py
+create_netpulse.ps1
+icon.png
+netpulse-log.json
 *.log
-
-# Переменные окружения
-.env
-.env.local
+.DS_Store
