@@ -1,11 +1,11 @@
 /build/bin/
 *.exe
+NetPulse-v*.exe
 frontend/node_modules/
 frontend/dist/
 node_modules/
 setup.py
 create_netpulse.ps1
-icon.png
 netpulse-log.json
 *.log
 .DS_Store

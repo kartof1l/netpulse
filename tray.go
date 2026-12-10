@@ -28,19 +28,39 @@ var digits = map[byte][]string{
 }
 
 var zapMenuItem *systray.MenuItem
+var autoMenuItem *systray.MenuItem
 
 func startTray(a *App) { systray.Run(func() { onTrayReady(a) }, onTrayExit) }
 func stopTray()        { systray.Quit() }
 
+func autoTitle() string {
+if autostartState() == "on" {
+return "Автозапуск: ВКЛ"
+}
+return "Автозапуск: выкл"
+}
+
 func onTrayReady(a *App) {
 systray.SetIcon(makePingIcon(-1, color.RGBA{128, 128, 128, 255}))
-systray.SetTooltip("NetPulse — запускаюсь...")
+systray.SetTooltip("NetPulse")
 zapMenuItem = systray.AddMenuItem("Zapret: —", "Включить/выключить zapret")
+autoMenuItem = systray.AddMenuItem(autoTitle(), "Автозапуск с Windows (вкл/выкл)")
 mShow := systray.AddMenuItem("Показать NetPulse", "Развернуть окно")
 mQuit := systray.AddMenuItem("Выход", "Закрыть NetPulse")
+
 go func() {
 for range zapMenuItem.ClickedCh {
 a.ToggleZapret()
+}
+}()
+go func() {
+for range autoMenuItem.ClickedCh {
+if autostartState() == "on" {
+_ = autostartSet(false)
+} else {
+_ = autostartSet(true)
+}
+autoMenuItem.SetTitle(autoTitle())
 }
 }()
 go func() {
@@ -55,6 +75,7 @@ wruntime.Quit(a.ctx)
 }()
 go trayLoop(a)
 }
+
 func onTrayExit() {}
 
 func trayLoop(a *App) {
@@ -75,6 +96,9 @@ zapMenuItem.SetTitle("Zapret: ВКЛ")
 } else {
 zapMenuItem.SetTitle("Zapret: выкл")
 }
+}
+if autoMenuItem != nil {
+autoMenuItem.SetTitle(autoTitle())
 }
 time.Sleep(3 * time.Second)
 }
@@ -129,7 +153,6 @@ return true
 return false
 }
 
-// цифры пинга с тонким чёрным контуром для чёткости
 func makePingIcon(ms int, c color.RGBA) []byte {
 const s = 32
 buf := make([][]bool, s)
